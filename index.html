@@ -566,7 +566,7 @@ textarea:focus{border-color:var(--fg);box-shadow:0 0 0 3px color-mix(in srgb,var
 <main>
   <header class="top">
     <button class="ghost" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><i data-lucide="menu"></i></button>
-    <a class="brand" href="#/"><i data-lucide="layers"></i>⏤͟͟͞͞BIMZZ Tools</a>
+    <a class="brand" href="#/"><i data-lucide="layers"></i>Rulzz Tools</a>
     <span class="st wait" id="st"><i></i><span>Memeriksa</span></span>
     <span class="rb" id="rb"></span>
   <button class="ghost" id="theme" aria-label="Tema"><i data-lucide="sun"></i></button>
@@ -583,7 +583,7 @@ textarea:focus{border-color:var(--fg);box-shadow:0 0 0 3px color-mix(in srgb,var
   <div class="lgrid"></div>
   <div class="lbg"><span class="bl a"></span><span class="bl b"></span><span class="bl c"></span></div>
   <button class="ghost" id="lgtheme" aria-label="Tema"><i data-lucide="sun"></i></button>
-  <div class="lgl" id="lgl"><i data-lucide="loader-circle" class="spin"></i><span>⏤͟͟͞͞BIMZZ Tools</span></div>
+  <div class="lgl" id="lgl"><i data-lucide="loader-circle" class="spin"></i><span>Rulzz Tools</span></div>
   <div id="lgbox" style="display:contents"></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -2679,7 +2679,7 @@ function wordsFx(el,txt,delay){
 function loginHTML(){
   return `<div class="lw" id="lw"><div class="lc" id="lc">${ROBOT}
   <div class="bubw"><div class="bub" id="bub">Halo! Siapa nih?</div></div>
-  <div class="lh"><h1 id="lt">Masuk ke ⏤͟͟͞͞BIMZZ Tools</h1><p id="ls">Masukkan username dan password kamu.</p></div>
+  <div class="lh"><h1 id="lt">Masuk ke Rulzz Tools</h1><p id="ls">Masukkan username dan password kamu.</p></div>
   <div id="sitebn"></div>
   <div class="seg" id="seg" data-m="l"><i></i><button type="button" class="on" data-m="l">Masuk</button><button type="button" data-m="r">Daftar</button></div>
   ${auth?'':'<div class="lwarn">Firebase belum dikonfigurasi. Isi <code>FB</code> di bagian atas script <code>tools.html</code>.</div>'}
@@ -2691,7 +2691,7 @@ function loginHTML(){
     <div class="lerr" id="le" role="alert"></div>
     <button class="b p lgb" id="lg"${auth?'':' disabled'}><span id="lgt">Masuk</span></button>
   </form></div>
-  <p class="ft" style="margin-top:18px">⏤͟͟͞͞BIMZZ Tools — BZDev<br><span class="pw">Powered By BIMZZ STR</span></p></div>`;
+  <p class="ft" style="margin-top:18px">Rulzz Tools — Dev By FAHRULL<br><span class="pw">Powered By FAHRULL STR</span></p></div>`;
 }
 
 /* latar: blob + titik melayang */
@@ -2803,7 +2803,7 @@ function initLogin(){
     $('#c2').classList.toggle('on',m==='r');$('#c2').inert=m!=='r';
     $('#lgt').textContent=m==='r'?'Buat Akun':'Masuk';
     $('#ls').textContent=m==='r'?'Buat akun baru, langsung dapat role Free.':'Masukkan username dan password kamu.';
-    wordsFx($('#lt'),m==='r'?'Gabung ke ⏤͟͟͞͞BIMZZ Tools':'Masuk ke ⏤͟͟͞͞BIMZZ Tools');
+    wordsFx($('#lt'),m==='r'?'Gabung ke Rulzz Tools':'Masuk ke Rulzz Tools');
     fp.autocomplete=m==='r'?'new-password':'current-password';
     clearErr();say(m==='r'?'Yey, ada teman baru! 🎉':'Halo lagi! Siapa nih?');
     if(ANIM)G.fromTo('#jolt',{rotation:-9},{rotation:0,duration:1,ease:'elastic.out(1,.3)',overwrite:'auto'});
@@ -2826,7 +2826,7 @@ function initLogin(){
   on(btn,'pointerenter',()=>{if(!LG.busy&&!LG.happy){mouth('big');look(0,3)}});
   on(btn,'pointerleave',()=>{if(!LG.happy)mouth('smile')});
   if(!auth)say('Aku butuh kunci Firebase dulu~');
-  if(!ANIM){wordsFx($('#lt'),'Masuk ke ⏤͟͟͞͞BIMZZ Tools');return}
+  if(!ANIM){wordsFx($('#lt'),'Masuk ke Rulzz Tools');return}
 
   /* ---- animasi ---- */
   G.set('#bot,#jolt',{svgOrigin:'80 2'});
@@ -2868,7 +2868,7 @@ function initLogin(){
   const tl=G.timeline();
   tl.from('#lc',{y:-170,opacity:0,rotation:-4,duration:1.1,ease:'elastic.out(1,.55)'})
     .from($$('.bubw,.lh p,.seg,.lw .if,.lgb,.ft'),{y:18,opacity:0,duration:.5,stagger:.07,ease:'power3.out',clearProps:'opacity,transform,visibility'},'-=.55');
-  wordsFx($('#lt'),'Masuk ke ⏤͟͟͞͞BIMZZ Tools',.55);
+  wordsFx($('#lt'),'Masuk ke Rulzz Tools',.55);
   G.from('#bub',{scale:0,opacity:0,duration:.5,ease:'back.out(2.4)',delay:1.1});
 }
 function showLogin(){
@@ -3996,7 +3996,7 @@ function buildSide(){
   const own=myL()>=5,dev=ME.role==='developer';
   const exp=dev?'Akses penuh':ME.exp?(ME.exp<=Date.now()?'Kedaluwarsa':'Berlaku s/d '+fmtD(ME.exp)):'Tanpa batas';
   s.style.setProperty('--rc',r.c);
-  s.innerHTML=`<div class="sh"><b><i data-lucide="layers"></i>⏤͟͟͞͞BIMZZ Tools</b><button class="ghost" id="sclose" aria-label="Tutup menu"><i data-lucide="x"></i></button></div>
+  s.innerHTML=`<div class="sh"><b><i data-lucide="layers"></i>Rulzz Tools</b><button class="ghost" id="sclose" aria-label="Tutup menu"><i data-lucide="x"></i></button></div>
   <div class="su"><div class="av">${esc(ME.username.slice(0,1))}</div><div class="g1"><b>${esc(ME.username)}</b><small>${esc(r.n)} · ${esc(exp)}</small></div></div>
   <nav class="sn">
     <a class="sl${h===''?' on':''}" href="#/"><i data-lucide="home"></i>Beranda</a>
